@@ -1,0 +1,69 @@
+package com.hotelportal.LakeSIdehotel.Model;
+
+import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+import java.time.LocalDate;
+
+@Entity
+@Getter
+@Setter
+@AllArgsConstructor
+@NoArgsConstructor
+public class BookedRoom {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long bookingid;
+    @Column(name="check_In")
+    private LocalDate checkInDate;
+    @Column(name="check_Out")
+    private LocalDate checkOutDate;
+    @Column(name="Guest_FullName")
+    private String guestFullName;
+    @Column(name="Guest_Email")
+    private String guestEmail;
+    @Column(name="adults")
+    private int NumberOfAdults;
+    @Column(name="children")
+    private int NumberOfChildren;
+    @Column(name="total-guest")
+    private int totalNumberOfGuest;
+    @Column(name="confirmation_code")
+    private String bookingConfirmationCode;
+
+
+
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name="room_id")
+    private Room room;
+
+
+    public void calculateTotalNumberOfGuest()
+    {
+        this.totalNumberOfGuest= this.NumberOfAdults + this.NumberOfChildren ;
+
+    }
+
+    public void setNumberOfAdults(int numberOfAdults) {
+        NumberOfAdults = numberOfAdults;
+        calculateTotalNumberOfGuest(); // if any chance made by guest will be effected so thats why we use it here
+    }
+
+    public void setNumberOfChildren(int numberOfChildren) {
+        NumberOfChildren = numberOfChildren;
+        calculateTotalNumberOfGuest();
+    }
+
+    public void setBookingConfirmationCode(String bookingConfirmationCode) {
+        this.bookingConfirmationCode = bookingConfirmationCode;
+    }
+
+    public void setRoom(Room room) {
+        this.room = room;
+    }
+}
